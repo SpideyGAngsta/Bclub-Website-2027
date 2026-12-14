@@ -48,7 +48,7 @@ const TypedText = () => {
   }, [text, deleting, lineIndex]);
 
   return (
-    <h1 className="text-4xl md:text-6xl font-display font-bold min-h-[7rem] md:min-h-[9rem] flex items-center justify-center">
+    <h1 className="text-4xl md:text-6xl font-display font-bold min-h-[8rem] lg:min-h-[5rem] flex items-center justify-center">
       <span className="text-foreground">
         {text}
         <span className="inline-block w-[3px] h-8 md:h-12 ml-1 bg-primary animate-pulse align-middle" />
@@ -159,17 +159,37 @@ const ICCPage = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-40 pb-24 px-6 text-center">
+      <section className="pt-36 pb-20 px-6 text-center">
         <div className="container mx-auto max-w-4xl">
           <TypedText />
-          <div className="section-divider my-8" />
-          <p className="text-foreground/60 font-body max-w-2xl mx-auto text-lg leading-relaxed">
-            The Indian Case Challenge is one of the largest case study competitions in India
-            with a worldwide participation. The competition is organized by Business Club,
-            IIT Kharagpur. The 15th Edition of ICC will be held in January in association
-            with Kshitij, the annual Techno-management fest of IIT Kharagpur.
-          </p>
-          <div className="flex justify-center mt-10">
+          <div className="section-divider my-10" />
+
+          {/* About */}
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <p className="text-primary font-body text-sm uppercase tracking-widest mb-3">Overview</p>
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
+                About <span className="accent-text">ICC</span>
+              </h2>
+              <div className="section-divider" />
+            </div>
+            <div className="space-y-4 font-body text-foreground/70 leading-relaxed text-lg text-center">
+              <p>
+                The{" "}
+                <span className="text-primary font-semibold">Indian Case Challenge</span>, hosted
+                annually by Business Club, IIT Kharagpur, is India's Largest Business Case
+                Competition. The 15th Edition of the ICC is brought to you in association with
+                Kshitij, IIT Kharagpur.
+              </p>
+              <p>
+                ICC 2027 will give you the opportunity to compete against the greatest business
+                minds from across the world, along with huge cash prizes. The previous edition
+                of ICC attracted over 7200 participants, including 48 international teams.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex justify-center mt-12">
             {ICC_REGISTRATION_OPEN ? (
               <Link
                 to="/icc/register"
@@ -182,33 +202,6 @@ const ICCPage = () => {
                 Registration Opens Soon
               </span>
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-3xl">
-          <div className="text-center mb-10">
-            <p className="text-primary font-body text-sm uppercase tracking-widest mb-3">Overview</p>
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
-              About <span className="accent-text">ICC</span>
-            </h2>
-            <div className="section-divider" />
-          </div>
-          <div className="space-y-4 font-body text-foreground/70 leading-relaxed text-lg">
-            <p className="text-lg">
-              The{" "}
-              <span className="text-primary font-semibold">Indian Case Challenge</span>, hosted
-              annually by Business Club, IIT Kharagpur, is India's Largest Business Case
-              Competition. The 15th Edition of the ICC is brought to you in association with
-              Kshitij, IIT Kharagpur.
-            </p>
-            <p>
-              ICC 2027 will give you the opportunity to compete against the greatest business
-              minds from across the world, along with huge cash prizes. The previous edition
-              of ICC attracted over 7200 participants, including 48 international teams.
-            </p>
           </div>
         </div>
       </section>
@@ -231,7 +224,6 @@ const ICCPage = () => {
                 <h4 className="font-bold text-foreground">Stage 1: Prelims</h4>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>The preliminary problem statement will be sent to the participating teams once they register on the portal.</li>
-                  <li>The dates for registrations will be declared soon. All participants must strictly abide by them.</li>
                   <li>The result of the prelims will be communicated through email, and the final list of qualified teams will be announced through Business Club, IIT Kharagpur's social media pages, after which we shall move to Stage 2.</li>
                 </ul>
 

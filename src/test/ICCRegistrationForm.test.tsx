@@ -13,6 +13,7 @@ const fillRequired = () => {
     fill(`icc-members-${i}-phone`, `98765 4321${i}`);
     fill(`icc-members-${i}-college`, "IIT Kharagpur");
   }
+  fill("icc-source", "College");
   fireEvent.click(screen.getByRole("checkbox"));
 };
 
@@ -29,6 +30,8 @@ describe("ICCRegistrationForm", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/fix the highlighted fields/i);
     expect(screen.getByText("Enter your team name.")).toBeInTheDocument();
     expect(screen.getByText("Please tick this box to register.")).toBeInTheDocument();
+    expect(screen.getByText("Choose an option.")).toBeInTheDocument();
+    expect((document.getElementById("icc-source") as HTMLSelectElement).value).toBe("");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

@@ -25,6 +25,7 @@ const validRegistration = (): Registration => {
   reg.members[0] = member(1);
   reg.members[1] = member(2);
   reg.members[2] = member(3);
+  reg.source = "College";
   reg.consent = true;
   return reg;
 };
@@ -51,6 +52,7 @@ describe("validate", () => {
     const errors = validate(emptyRegistration());
     expect(errors.teamName).toBeDefined();
     expect(errors.consent).toBeDefined();
+    expect(errors.source).toBeDefined();
     for (const i of [0, 1, 2]) {
       expect(errors[memberKey(i, "name")]).toBeDefined();
       expect(errors[memberKey(i, "email")]).toBeDefined();

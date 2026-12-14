@@ -73,7 +73,7 @@ export const emptyMember = (): Member => ({ name: "", email: "", phone: "", coll
 export const emptyRegistration = (): Registration => ({
   teamName: "",
   members: Array.from({ length: MAX_MEMBERS }, emptyMember),
-  source: SOURCE_OPTIONS[0],
+  source: "",
   sourceOther: "",
   consent: false,
 });

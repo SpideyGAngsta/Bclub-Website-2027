@@ -236,6 +236,9 @@ const ICCRegistrationForm = () => {
               aria-invalid={errors.source ? true : undefined}
               className={inputClass}
             >
+              <option value="" disabled className="bg-background">
+                Select an option
+              </option>
               {SOURCE_OPTIONS.map((option) => (
                 <option key={option} value={option} className="bg-background">
                   {option}
