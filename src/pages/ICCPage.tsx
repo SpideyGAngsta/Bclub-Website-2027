@@ -48,7 +48,7 @@ const TypedText = () => {
   }, [text, deleting, lineIndex]);
 
   return (
-    <h1 className="text-4xl md:text-6xl font-display font-bold min-h-[8rem] lg:min-h-[5rem] flex items-center justify-center">
+    <h1 className="text-4xl md:text-6xl xl:text-7xl font-display font-bold min-h-[8rem] lg:min-h-[5rem] flex items-center justify-center">
       <span className="text-foreground">
         {text}
         <span className="inline-block w-[3px] h-8 md:h-12 ml-1 bg-primary animate-pulse align-middle" />
@@ -159,21 +159,14 @@ const ICCPage = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-36 pb-20 px-6 text-center">
-        <div className="container mx-auto max-w-4xl">
+      <section className="pt-40 md:pt-44 pb-12 px-6 text-center">
+        <div className="container mx-auto max-w-6xl">
           <TypedText />
-          <div className="section-divider my-10" />
 
           {/* About */}
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <p className="text-primary font-body text-sm uppercase tracking-widest mb-3">Overview</p>
-              <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
-                About <span className="accent-text">ICC</span>
-              </h2>
-              <div className="section-divider" />
-            </div>
-            <div className="space-y-4 font-body text-foreground/70 leading-relaxed text-lg text-center">
+          <div className="max-w-2xl mx-auto mt-16 md:mt-20">
+            <p className="text-primary font-body text-sm uppercase tracking-widest mb-6">Overview</p>
+            <div className="space-y-4 font-body text-foreground/70 leading-relaxed text-lg text-center text-pretty">
               <p>
                 The{" "}
                 <span className="text-primary font-semibold">Indian Case Challenge</span>, hosted
@@ -189,7 +182,7 @@ const ICCPage = () => {
             </div>
           </div>
 
-          <div className="flex justify-center mt-12">
+          <div className="flex justify-center mt-10">
             {ICC_REGISTRATION_OPEN ? (
               <Link
                 to="/icc/register"
