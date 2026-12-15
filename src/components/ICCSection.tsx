@@ -1,11 +1,23 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const stats = [
+interface Stat {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  /** Shorter form shown when the full number would overflow its card. */
+  compact?: { value: number; suffix: string };
+}
+
+const stats: Stat[] = [
   { value: 9500, suffix: "+", label: "Participants" },
   { value: 55, suffix: "+", label: "International Teams" },
-  { value: 500000, prefix: "₹",label: "Prize" },
+  { value: 1000000, prefix: "₹", label: "Prize", compact: { value: 10, suffix: " Lakh" } },
   { value: 650, suffix: "+", label: "Institutes" },
 ];
+
+const formatStat = (value: number, prefix = "", suffix = "") =>
+  `${prefix}${value.toLocaleString("en-IN")}${suffix}`;
 
 const useCountUp = (target: number, trigger: boolean, duration = 2000) => {
   const [count, setCount] = useState(0);
@@ -27,15 +39,40 @@ const useCountUp = (target: number, trigger: boolean, duration = 2000) => {
   return count;
 };
 
-const StatCard = ({ value, prefix = "", suffix = "", label, trigger, delay }: { value: number; prefix?: string; suffix?: string; label: string; trigger: boolean; delay: number }) => {
-  const count = useCountUp(value, trigger);
+/** True while the full number, at its final value, fits the box's width. */
+const useFits = (boxRef: React.RefObject<HTMLElement>, measureRef: React.RefObject<HTMLElement>, enabled: boolean) => {
+  const [fits, setFits] = useState(true);
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const measure = measureRef.current;
+    if (!enabled || !box || !measure) return;
+    const check = () => setFits(measure.offsetWidth <= box.clientWidth);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [boxRef, measureRef, enabled]);
+  return fits;
+};
+
+const StatCard = ({ value, prefix = "", suffix = "", label, compact, trigger, delay }: Stat & { trigger: boolean; delay: number }) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const fits = useFits(boxRef, measureRef, Boolean(compact));
+  const shown = !fits && compact ? { value: compact.value, suffix: compact.suffix } : { value, suffix };
+  const count = useCountUp(shown.value, trigger);
   return (
     <div
-      className="text-center group transition-all duration-700 hover:scale-110 cursor-pointer px-1 sm:px-4 py-6 rounded-lg hover:bg-primary/5"
+      className="text-center group transition-all duration-700 hover:scale-110 cursor-pointer px-1 sm:px-4 lg:px-1 py-6 rounded-lg hover:bg-primary/5"
       style={{ transitionDelay: `${delay}ms`, opacity: trigger ? 1 : 0, transform: trigger ? "translateY(0)" : "translateY(20px)" }}
     >
-      <div className="text-xl min-[360px]:text-2xl sm:text-5xl lg:text-4xl xl:text-5xl font-stat font-bold whitespace-nowrap accent-text mb-2 group-hover:drop-shadow-lg transition-all duration-300">
-        {prefix}{count.toLocaleString("en-IN")}{suffix}
+      <div ref={boxRef} className="relative text-xl min-[360px]:text-2xl sm:text-5xl lg:text-4xl xl:text-5xl font-stat font-bold whitespace-nowrap accent-text mb-2 group-hover:drop-shadow-lg transition-all duration-300">
+        {formatStat(count, prefix, shown.suffix)}
+        {compact && (
+          <span ref={measureRef} aria-hidden="true" className="absolute left-0 top-0 invisible pointer-events-none">
+            {formatStat(value, prefix, suffix)}
+          </span>
+        )}
       </div>
       <p className="text-foreground/60 font-body text-sm uppercase tracking-wider group-hover:text-primary group-hover:font-semibold transition-all duration-300">{label}</p>
     </div>
