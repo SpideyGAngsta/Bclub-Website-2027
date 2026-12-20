@@ -177,7 +177,7 @@ const ICCPage = () => {
               <p>
                 ICC 2027 will give you the opportunity to compete against the greatest business
                 minds from across the world, along with huge cash prizes. The previous edition
-                of ICC attracted over 7200 participants, including 48 international teams.
+                of ICC attracted over 9500 participants, including 55 international teams.
               </p>
             </div>
           </div>
